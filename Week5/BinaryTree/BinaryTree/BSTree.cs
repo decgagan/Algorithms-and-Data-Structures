@@ -92,6 +92,54 @@ namespace BinaryTree
                 return contains(tree.Right, item);
             }
         }
+        public bool Equals(BSTree<T> tree)
+        {
+            if (tree == null)
+            {
+                return false;
+            }
+            return equals(root, tree.root);
+        }
+        private bool equals(Node<T> tree1, Node<T> tree2)
+        {
+            if (tree1 == null && tree2 == null)
+            {
+                return true;
+            }
+            if (tree1 == null || tree2 == null)
+            {
+                return false;
+            }
+            if (!tree1.Data.Equals(tree2.Data))
+            {
+                return false;
+            }
+            return equals(tree1.Left, tree2.Left) && equals(tree1.Right, tree2.Right);
+        }
+        public bool SubTree(BSTree<T> tree)
+        {
+            if (tree == null)
+            {
+                return false;
+            }
+            return subTree(root, tree.root);
+        }
+        private bool subTree(Node<T> tree1, Node<T> tree2)
+        {
+            if (tree2 == null)
+            {
+                return true;
+            }
+            if (tree1 == null)
+            {
+                return false;
+            }
+            if (equals(tree1, tree2))
+            {
+                return true;
+            }
+            return subTree(tree1.Left, tree2) || subTree(tree1.Right, tree2);
+        }
     }
 }
 
